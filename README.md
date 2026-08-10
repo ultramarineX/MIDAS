@@ -38,10 +38,10 @@ MIDAS/
 
 Dataset: The dataset is available for download at https://github.com/thuiar/MMSA. After downloading, set `raw_data_path` for each dataset in `config.py`.
 
-Environment: Our code is built on python 3.10 & pytorch 2.0+. The BERT weights (`bert-base-uncased` for MOSI/MOSEI, `bert-base-chinese` for SIMS) are downloaded automatically from the Hugging Face Hub on first run.
+Environment: Our code is built on python version 3.9 & pytorch version 1.13.1. The BERT weights (`bert-base-uncased` for MOSI/MOSEI, `bert-base-chinese` for SIMS) are downloaded automatically from the Hugging Face Hub on first run.
 
 ```
-conda create -n midas python=3.10
+conda create -n midas python=3.9
 conda activate midas
 git clone https://github.com/ultramarineX/MIDAS/
 cd MIDAS
@@ -80,8 +80,7 @@ Thanks for the efforts of all the authors.
 Part of the code is borrowed from the following repos. We would like to thank the authors of these repos for their contribution.
 
  - https://github.com/thuiar/MMSA
- - https://github.com/XpastaX/ConFEDE
- - https://github.com/Haoyu-ha/ALMT
+ - https://github.com/Haoyu-ha/LNLN
 
 ## ☎️ Contact
 
