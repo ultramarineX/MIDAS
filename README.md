@@ -6,37 +6,42 @@ Code for the paper "**MIDAS: Mutual Information Disentanglement with Uncertainty
 
 **MIDAS** is a unified framework for incomplete multimodal sentiment analysis (MSA), which effectively restructures multimodal representations under incomplete conditions. MIDAS adopts a variational modeling strategy to represent each modality with multivariate Gaussian latent variables and further decomposes them into shared and exclusive factors. To obtain reliable representations, we design a minimax objective that minimizes the mutual information between shared and exclusive spaces for stable disentanglement, while maximizing the mutual information among shared spaces across modalities to enhance semantic alignment. In addition, an uncertainty-aware fusion mechanism is introduced, where posterior variance is leveraged as a reliability indicator to adaptively weight latent features during fusion, ensuring robust integration even when modalities are incomplete. Extensive experiments on three widely used datasets show that MIDAS achieves strong and consistent performance gains over competitive baselines across a wide range of incomplete settings.
 
+![framework](figure/framework.png)
+
 ## 📌 Repo Structure
 
 ```
 MIDAS/
-├── dataloader/            
-│   ├── mosi.py                    # CMU-MOSI loader (with modality masking)
-│   ├── mosei.py                   # CMU-MOSEI loader
-│   └── sims.py                    # CH-SIMS loader
-├── model/
-│   ├── audio_encoder.py           # audio encoder
-│   ├── vision_encoder.py          # vision encoder
-│   ├── text_encoder.py            # text encoder (BERT)
-│   ├── model.py                   # whole MIDAS model
-│   ├── uncertain_fusion.py        # uncertainty-aware fusion module
-│   └── mlp.py                     # projector & classifier
-├── train/
-│   └── train.py                   # train pipeline
-├── util/
-│   ├── losses.py                  # KL, JSD & discriminator losses
-│   ├── metrics.py                 # MOSI/MOSEI/SIMS metrics
-│   ├── scheduler.py               # warmup + cosine annealing scheduler
-│   └── common.py                  # seeding, logging, checkpoint helpers
-├── config.py                      # hyperparameter & setting
-├── main.py                        # main.py
-├── robust_evaluation.py           # evaluation under missing rates 0.0-0.9
+├── figure/
+│   └── framework.png              # framework overview
+├── src/
+│   ├── dataloader/
+│   │   ├── mosi.py                # CMU-MOSI loader (with modality masking)
+│   │   ├── mosei.py               # CMU-MOSEI loader
+│   │   └── sims.py                # CH-SIMS loader
+│   ├── model/
+│   │   ├── audio_encoder.py       # audio encoder
+│   │   ├── vision_encoder.py      # vision encoder
+│   │   ├── text_encoder.py        # text encoder (BERT)
+│   │   ├── model.py               # whole MIDAS model
+│   │   ├── uncertain_fusion.py    # uncertainty-aware fusion module
+│   │   └── mlp.py                 # projector & classifier
+│   ├── train/
+│   │   └── train.py               # train pipeline
+│   ├── util/
+│   │   ├── losses.py              # KL, JSD & discriminator losses
+│   │   ├── metrics.py             # MOSI/MOSEI/SIMS metrics
+│   │   ├── scheduler.py           # warmup + cosine annealing scheduler
+│   │   └── common.py              # seeding, logging, checkpoint helpers
+│   ├── config.py                  # hyperparameter & setting
+│   ├── main.py                    # training entry
+│   └── robust_evaluation.py       # evaluation under missing rates 0.0-0.9
 └── requirements.txt
 ```
 
 ## 🔨 Installation
 
-Dataset: The dataset is available for download at https://github.com/thuiar/MMSA. After downloading, set `raw_data_path` for each dataset in `config.py`.
+Dataset: The dataset is available for download at https://github.com/thuiar/MMSA. After downloading, set `raw_data_path` for each dataset in `src/config.py`.
 
 Environment: Our code is built on python version 3.9 & pytorch version 1.13.1. The BERT weights (`bert-base-uncased` for MOSI/MOSEI, `bert-base-chinese` for SIMS) are downloaded automatically from the Hugging Face Hub on first run.
 
@@ -50,16 +55,16 @@ pip install -r requirements.txt
 
 ## 🚀 Quick Start
 
-Choose the dataset in config.py, and then run main.py. Training runs over the seeds in `config.seed_list`, saves the best checkpoint per seed to `ckpt/`, and stores a summary CSV in `result/`.
+Choose the dataset in `src/config.py`, and then run `src/main.py` from the repository root. Training runs over the seeds in `config.seed_list`, saves the best checkpoint per seed to `ckpt/`, and stores a summary CSV in `result/`.
 
 ```
-python main.py
+python src/main.py
 ```
 
 After training, evaluate the saved checkpoints under missing rates from 0.0 to 0.9:
 
 ```
-python robust_evaluation.py
+python src/robust_evaluation.py
 ```
 
 ## ✏️ Citation
