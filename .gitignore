@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Experiment artifacts
+ckpt/
+log/
+result/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
